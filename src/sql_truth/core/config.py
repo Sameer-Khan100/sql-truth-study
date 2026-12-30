@@ -57,10 +57,12 @@ MAIN_RELEASE = "2025"
 SAMPLES = 5
 TEMPERATURE = 0.7
 MAX_NEW_TOKENS = 400
+PROMPT_CHUNK = 512  # tokens read at once
+MEMORY_LIMIT_GB = 9.0
 
 # Execution
 QUERY_TIMEOUT_S = 30.0  # the limit used by the BIRD evaluation
-REFERENCE_TIMEOUT_S = 280.0  # two reference queries are slow, and a cut-off one cannot judge
+REFERENCE_TIMEOUT_S = 900.0  # two reference queries are slow, and a cut-off one cannot judge
 CHECK_TIMEOUT_S = 10.0
 MAX_ROWS = 500_000
 WORKERS = 4
