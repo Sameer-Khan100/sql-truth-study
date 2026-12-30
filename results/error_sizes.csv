@@ -4,3 +4,18 @@ model,release,size,count,share
 3b,2025,up to 10 times,5,0.122
 3b,2025,more than 10 times,10,0.2439
 3b,2025,zero or other sign,12,0.2927
+3b,2026,within 10%,14,0.1414
+3b,2026,up to 2 times,25,0.2525
+3b,2026,up to 10 times,21,0.2121
+3b,2026,more than 10 times,19,0.1919
+3b,2026,zero or other sign,20,0.202
+1.5b,2025,within 10%,5,0.1515
+1.5b,2025,up to 2 times,0,0.0
+1.5b,2025,up to 10 times,6,0.1818
+1.5b,2025,more than 10 times,10,0.303
+1.5b,2025,zero or other sign,12,0.3636
+1.5b,2026,within 10%,10,0.119
+1.5b,2026,up to 2 times,16,0.1905
+1.5b,2026,up to 10 times,18,0.2143
+1.5b,2026,more than 10 times,22,0.2619
+1.5b,2026,zero or other sign,18,0.2143

@@ -2,3 +2,12 @@ model,release,difficulty,questions,correct,crashed,silently wrong
 3b,2025,challenging,102,22,49,31
 3b,2025,moderate,250,78,100,72
 3b,2025,simple,148,89,26,33
+3b,2026,challenging,460,16,212,232
+3b,2026,moderate,32,4,9,19
+3b,2026,simple,8,2,1,5
+1.5b,2025,challenging,102,14,69,19
+1.5b,2025,moderate,250,40,145,65
+1.5b,2025,simple,148,56,61,31
+1.5b,2026,challenging,460,5,271,184
+1.5b,2026,moderate,32,3,14,15
+1.5b,2026,simple,8,1,1,6

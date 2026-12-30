@@ -70,3 +70,4 @@ WORKERS = 4
 # Evaluation
 BOOTSTRAP_ROUNDS = 10_000
 PERMUTATION_ROUNDS = 10_000
+MIN_CORRECT_IN_CHART = 20  # a curve over fewer correct answers says nothing

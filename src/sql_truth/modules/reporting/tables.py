@@ -64,12 +64,13 @@ def crash_reasons(table: pd.DataFrame) -> pd.DataFrame:
     reasons = table.loc[~table["ran"], "error"].str.replace("OperationalError: ", "")
     reasons = reasons.str.split(":").str[0].str.replace(r"^near .*", "syntax error", regex=True)
     reasons = reasons.str.replace(r"\(\)$|function \w+\(\)$", "", regex=True).str.strip()
+    reasons = reasons.replace("ProgrammingError", "more than one statement")
     counts = reasons.value_counts()
     return pd.DataFrame({"reason": counts.index, "count": counts.to_numpy()})
 
 
 def inspection_summary(cases: pd.DataFrame) -> pd.DataFrame:
-    """Counts of my verdicts on 30 silent errors, read by hand."""
+    """Counts of the verdicts on 30 silent errors, read one by one."""
     counts = cases["verdict"].value_counts()
     return pd.DataFrame({"verdict": counts.index, "count": counts.to_numpy()})
 

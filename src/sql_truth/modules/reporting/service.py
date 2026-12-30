@@ -2,8 +2,16 @@
 
 import pandas as pd
 
-from sql_truth.core.config import MAIN_MODEL, MAIN_RELEASE, MODELS, QUESTION_FILES, RESULTS_DIR
+from sql_truth.core.config import (
+    MAIN_MODEL,
+    MAIN_RELEASE,
+    MIN_CORRECT_IN_CHART,
+    MODELS,
+    QUESTION_FILES,
+    RESULTS_DIR,
+)
 from sql_truth.core.environment import write_environment
+from sql_truth.modules.execution.judge import CORRECT
 from sql_truth.modules.execution.service import outcomes_path
 from sql_truth.modules.methods.service import add_scores, load_answers
 from sql_truth.modules.reporting import tables
@@ -44,7 +52,9 @@ def write_report_files() -> None:
                 "error_shapes": tables.error_shapes(table),
                 "curves": tables.curve_table(answers),
             }
-            curves[model, release] = run["curves"]
+            enough = (answers["outcome"] == CORRECT).sum() >= MIN_CORRECT_IN_CHART
+            if enough or (model, release) == (MAIN_MODEL, MAIN_RELEASE):
+                curves[model, release] = run["curves"]
             for name, frame in run.items():
                 frame.insert(0, "model", model)
                 frame.insert(1, "release", release)

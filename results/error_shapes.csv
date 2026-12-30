@@ -3,3 +3,15 @@ model,release,kind,count
 3b,2025,one number instead of another,41
 3b,2025,"other wrong text, row or list",72
 3b,2025,all silent errors,136
+3b,2026,empty or NULL answer,41
+3b,2026,one number instead of another,99
+3b,2026,"other wrong text, row or list",116
+3b,2026,all silent errors,256
+1.5b,2025,empty or NULL answer,28
+1.5b,2025,one number instead of another,33
+1.5b,2025,"other wrong text, row or list",54
+1.5b,2025,all silent errors,115
+1.5b,2026,empty or NULL answer,42
+1.5b,2026,one number instead of another,84
+1.5b,2026,"other wrong text, row or list",79
+1.5b,2026,all silent errors,205

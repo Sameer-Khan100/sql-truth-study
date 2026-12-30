@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuild everything: data, split, queries of both models, judging, tables and figures.
-# About five hours on an Apple M2 Pro, almost all of it writing queries.
+# Four to five hours on an Apple M2 Pro, almost all of it writing queries.
 # Finished questions are skipped, so an interrupted run continues where it stopped.
 set -euo pipefail
 cd "$(dirname "$0")"

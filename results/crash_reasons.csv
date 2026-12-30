@@ -6,3 +6,29 @@ model,release,reason,count
 3b,2025,misuse of aggregate,4
 3b,2025,ambiguous column name,3
 3b,2025,timeout,1
+3b,2026,no such column,166
+3b,2026,syntax error,21
+3b,2026,no such table,16
+3b,2026,no such function,6
+3b,2026,misuse of aggregate,5
+3b,2026,incomplete input,3
+3b,2026,more than one statement,2
+3b,2026,unrecognized token,1
+3b,2026,ambiguous column name,1
+3b,2026,wrong number of arguments to,1
+1.5b,2025,no such column,229
+1.5b,2025,syntax error,17
+1.5b,2025,no such function,13
+1.5b,2025,no such table,6
+1.5b,2025,misuse of aggregate,5
+1.5b,2025,ambiguous column name,3
+1.5b,2025,incomplete input,1
+1.5b,2025,more than one statement,1
+1.5b,2026,no such column,235
+1.5b,2026,syntax error,30
+1.5b,2026,no such table,11
+1.5b,2026,misuse of aggregate,4
+1.5b,2026,unrecognized token,2
+1.5b,2026,incomplete input,2
+1.5b,2026,timeout,1
+1.5b,2026,ORDER BY clause should come after UNION ALL not before,1
