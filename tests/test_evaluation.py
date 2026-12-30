@@ -7,6 +7,7 @@ from sklearn.metrics import roc_auc_score
 from sql_truth.modules.dataset.split import choose_test_databases
 from sql_truth.modules.evaluation.metrics import auroc, error_at, error_curve
 from sql_truth.modules.evaluation.uncertainty import compare
+from sql_truth.modules.reporting.tables import size_of_error
 
 
 def test_auroc_matches_scikit_learn_with_ties() -> None:
@@ -42,3 +43,18 @@ def test_split_is_repeatable_and_large_enough() -> None:
     chosen = choose_test_databases(counts)
     assert chosen == choose_test_databases(counts)
     assert len(chosen) == 5 and sum(counts[0][name] for name in chosen) >= 200
+
+
+@pytest.mark.parametrize(
+    ("answer", "reference", "expected"),
+    [
+        (105, 100, "within 10%"),
+        (100, 51, "up to 2 times"),
+        (10, 45, "up to 10 times"),
+        (1, 100, "more than 10 times"),
+        (0, 7, "zero or other sign"),
+        (-5, 5, "zero or other sign"),
+    ],
+)
+def test_size_of_error(answer: float, reference: float, expected: str) -> None:
+    assert size_of_error(answer, reference) == expected

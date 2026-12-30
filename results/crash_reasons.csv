@@ -1,0 +1,8 @@
+model,release,reason,count
+3b,2025,no such column,139
+3b,2025,no such function,15
+3b,2025,syntax error,7
+3b,2025,no such table,6
+3b,2025,misuse of aggregate,4
+3b,2025,ambiguous column name,3
+3b,2025,timeout,1

@@ -1,0 +1,31 @@
+model,release,question_id,database,verdict,note
+3b,2025,255,toxicology,harmless difference,"same value, not rounded to five decimals"
+3b,2025,79,california_schools,real error,an extra inner join drops 2 of the 8 schools
+3b,2025,775,superhero,real error,inner join on skin colour with the condition inside the sum gives 100%
+3b,2025,640,codebase_community,"reference wrong, answer right",reference joins the edit history and counts one post three times
+3b,2025,584,codebase_community,real error,"returns the text of the edits, not the comments"
+3b,2025,349,card_games,reference and answer wrong,reference picks the artist with most promo cards; the query merges several printings
+3b,2025,244,toxicology,real error,"copies ' = ' with spaces from the hint, so nothing matches"
+3b,2025,228,toxicology,real error,joins count each atom once per bond: 25% instead of 45.45%
+3b,2025,1107,european_football_2,reference and answer wrong,"three dates share the top score; reference takes the latest of all dates, query an arbitrary one"
+3b,2025,48,california_schools,real error,"ignores the condition ""merged"""
+3b,2025,40,california_schools,real error,a school without a score is sorted first and counts as the lowest
+3b,2025,125,financial,real error,joins the district number to the account number
+3b,2025,248,toxicology,harmless difference,"same four atoms, listed in one column instead of in pairs"
+3b,2025,263,toxicology,reference and answer wrong,integer division gives 0; the reference counts each atom once per bond
+3b,2025,710,codebase_community,"reference wrong, answer right","reference filters on the score of the post, the question asks for the score of the comment"
+3b,2025,861,formula_1,real error,copies the pattern 'M:SS%' from the hint as if it were a value
+3b,2025,1464,student_club,harmless difference,one extra column with the date
+3b,2025,785,superhero,real error,"guesses that neutral has the number 2, which is ""bad"""
+3b,2025,243,toxicology,real error,asks one atom to be phosphorus and nitrogen at once
+3b,2025,955,formula_1,real error,"averages over all finishers, not only champions"
+3b,2025,892,formula_1,real error,uses the points of a single race
+3b,2025,944,formula_1,reference and answer wrong,reference returns NULL; the query does arithmetic on times stored as text
+3b,2025,751,superhero,harmless difference,"lists all powers, the question asks for at least five"
+3b,2025,563,codebase_community,real error,"date written as 2014/4/23, stored as 2014-04-23"
+3b,2025,1533,debit_card_specializing,real error,"looks for a month in a column that holds days, and forgets the product"
+3b,2025,1498,debit_card_specializing,real error,highest single customer instead of the highest month
+3b,2025,847,formula_1,"reference wrong, answer right",reference sorts drivers without a time first and returns one of them
+3b,2025,1486,debit_card_specializing,real error,"sums payments instead of counting customers, and with the wrong sign"
+3b,2025,1031,european_football_2,harmless difference,"same age, with the name and birthday added"
+3b,2025,12,california_schools,real error,filters on the meal rate instead of the SAT rate

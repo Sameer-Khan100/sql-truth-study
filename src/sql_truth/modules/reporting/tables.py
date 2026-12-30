@@ -59,6 +59,21 @@ def outcomes_by(table: pd.DataFrame, column: str) -> pd.DataFrame:
     return counts.reset_index()
 
 
+def crash_reasons(table: pd.DataFrame) -> pd.DataFrame:
+    """The database's own error message, without the names in it."""
+    reasons = table.loc[~table["ran"], "error"].str.replace("OperationalError: ", "")
+    reasons = reasons.str.split(":").str[0].str.replace(r"^near .*", "syntax error", regex=True)
+    reasons = reasons.str.replace(r"\(\)$|function \w+\(\)$", "", regex=True).str.strip()
+    counts = reasons.value_counts()
+    return pd.DataFrame({"reason": counts.index, "count": counts.to_numpy()})
+
+
+def inspection_summary(cases: pd.DataFrame) -> pd.DataFrame:
+    """Counts of my verdicts on 30 silent errors, read by hand."""
+    counts = cases["verdict"].value_counts()
+    return pd.DataFrame({"verdict": counts.index, "count": counts.to_numpy()})
+
+
 def confidence_forms(table: pd.DataFrame) -> pd.DataFrame:
     """AUROC of three ways to summarise token probabilities, on the design databases only."""
     design = table[~table["is_test"] & table["ran"]]

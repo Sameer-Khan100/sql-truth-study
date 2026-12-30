@@ -1,0 +1,4 @@
+form,meaning,design_auroc,chosen
+confidence_mean,mean token log-probability,0.6836,False
+confidence_min,lowest token log-probability,0.6673,False
+confidence_sum,log-probability of the whole query,0.7648,True

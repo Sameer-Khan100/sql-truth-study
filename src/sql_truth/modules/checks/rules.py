@@ -49,7 +49,7 @@ def join_multiplies_rows(context: CheckContext) -> bool:
         for call in _own(scope, *_SUMMING):
             if isinstance(call.this, exp.Distinct):
                 continue
-            # Columns that are only compared, as in SUM(CASE WHEN city = 'Oslo' ...), are not summed.
+            # Columns that are only compared, as in SUM(CASE WHEN city = 'Oslo' ...), do not count.
             owners = [
                 context.owner(column, scope)
                 for column in call.find_all(exp.Column)
@@ -173,18 +173,8 @@ def question_mentions(question: str) -> tuple[list[str], list[str]]:
 
 
 _MONTHS = [
-    "january",
-    "february",
-    "march",
-    "april",
-    "may",
-    "june",
-    "july",
-    "august",
-    "september",
-    "october",
-    "november",
-    "december",
+    *("january", "february", "march", "april", "may", "june"),
+    *("july", "august", "september", "october", "november", "december"),
 ]
 
 

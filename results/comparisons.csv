@@ -1,0 +1,8 @@
+model,release,first,second,difference,low,high,p_value
+3b,2025,Database checks,Model confidence,-0.0934,-0.2123,0.0306,0.1537
+3b,2025,Database checks,Agreement,-0.044,-0.1785,0.0911,0.5468
+3b,2025,Agreement,Model confidence,-0.0494,-0.1389,0.0414,0.2819
+3b,2025,Combined,Model confidence,0.046,-0.0375,0.1338,0.2882
+3b,2025,Combined,Agreement,0.0954,0.0208,0.1786,0.0153
+3b,2025,Combined,Database checks,0.1394,0.0473,0.2327,0.006
+3b,2025,Combined,Confidence + agreement,0.0622,-0.0068,0.1403,0.0954

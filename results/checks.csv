@@ -1,0 +1,28 @@
+model,release,databases,check,fired_wrong,wrong,rate_wrong,fired_correct,correct,rate_correct,wrong_if_fired
+3b,2025,design,join_multiplies_rows,4,89,0.0449,2,122,0.0164,0.6667
+3b,2025,design,join_without_condition,1,89,0.0112,0,122,0.0,1.0
+3b,2025,design,filter_value_missing,12,89,0.1348,2,122,0.0164,0.8571
+3b,2025,design,mention_missing,8,89,0.0899,3,122,0.0246,0.7273
+3b,2025,design,sum_over_text,1,89,0.0112,0,122,0.0,1.0
+3b,2025,design,missing_values,1,89,0.0112,1,122,0.0082,0.5
+3b,2025,design,empty_result,16,89,0.1798,1,122,0.0082,0.9412
+3b,2025,design,ranking_problem,3,89,0.0337,0,122,0.0,1.0
+3b,2025,design,any check,34,89,0.382,8,122,0.0656,0.8095
+3b,2025,test,join_multiplies_rows,2,47,0.0426,3,67,0.0448,0.4
+3b,2025,test,join_without_condition,0,47,0.0,0,67,0.0,
+3b,2025,test,filter_value_missing,8,47,0.1702,0,67,0.0,1.0
+3b,2025,test,mention_missing,6,47,0.1277,7,67,0.1045,0.4615
+3b,2025,test,sum_over_text,0,47,0.0,0,67,0.0,
+3b,2025,test,missing_values,1,47,0.0213,1,67,0.0149,0.5
+3b,2025,test,empty_result,7,47,0.1489,0,67,0.0,1.0
+3b,2025,test,ranking_problem,5,47,0.1064,2,67,0.0299,0.7143
+3b,2025,test,any check,23,47,0.4894,12,67,0.1791,0.6571
+3b,2025,all,join_multiplies_rows,6,136,0.0441,5,189,0.0265,0.5455
+3b,2025,all,join_without_condition,1,136,0.0074,0,189,0.0,1.0
+3b,2025,all,filter_value_missing,20,136,0.1471,2,189,0.0106,0.9091
+3b,2025,all,mention_missing,14,136,0.1029,10,189,0.0529,0.5833
+3b,2025,all,sum_over_text,1,136,0.0074,0,189,0.0,1.0
+3b,2025,all,missing_values,2,136,0.0147,2,189,0.0106,0.5
+3b,2025,all,empty_result,23,136,0.1691,1,189,0.0053,0.9583
+3b,2025,all,ranking_problem,8,136,0.0588,2,189,0.0106,0.8
+3b,2025,all,any check,57,136,0.4191,20,189,0.1058,0.7403

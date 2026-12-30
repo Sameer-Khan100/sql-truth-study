@@ -1,0 +1,11 @@
+model,release,input,weight
+3b,2025,confidence_sum,0.297
+3b,2025,agreeing_samples,1.003
+3b,2025,join_multiplies_rows,0.0174
+3b,2025,join_without_condition,-0.1843
+3b,2025,filter_value_missing,-0.0815
+3b,2025,mention_missing,-0.301
+3b,2025,sum_over_text,-0.1951
+3b,2025,missing_values,-0.1269
+3b,2025,empty_result,-0.6965
+3b,2025,ranking_problem,-0.523

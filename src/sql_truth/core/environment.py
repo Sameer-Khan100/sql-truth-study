@@ -13,6 +13,7 @@ from sql_truth.core.config import (
     SEED,
     TEMPERATURE,
 )
+from sql_truth.modules.llm.huggingface import pick_device
 
 _PACKAGES = (
     "torch",
@@ -26,11 +27,11 @@ _PACKAGES = (
 )
 
 
-def write_environment(device: str) -> None:
+def write_environment() -> None:
     lines = [
         f"python {platform.python_version()} on {platform.system()} {platform.machine()}",
         f"sqlite {sqlite3.sqlite_version}",
-        f"device {device}, seed {SEED}, one greedy query and {SAMPLES} samples "
+        f"device {pick_device()[0]}, seed {SEED}, one greedy query and {SAMPLES} samples "
         f"at temperature {TEMPERATURE}",
         "",
         *(f"{name}=={version(name)}" for name in _PACKAGES),

@@ -1,0 +1,5 @@
+model,release,kind,count
+3b,2025,empty or NULL answer,23
+3b,2025,one number instead of another,41
+3b,2025,"other wrong text, row or list",72
+3b,2025,all silent errors,136

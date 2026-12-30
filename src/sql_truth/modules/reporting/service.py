@@ -3,6 +3,7 @@
 import pandas as pd
 
 from sql_truth.core.config import MAIN_MODEL, MAIN_RELEASE, MODELS, QUESTION_FILES, RESULTS_DIR
+from sql_truth.core.environment import write_environment
 from sql_truth.modules.execution.service import outcomes_path
 from sql_truth.modules.methods.service import add_scores, load_answers
 from sql_truth.modules.reporting import tables
@@ -33,6 +34,7 @@ def write_report_files() -> None:
                 "outcomes": tables.outcome_table(table),
                 "outcomes_by_database": tables.outcomes_by(table, "db_id"),
                 "outcomes_by_difficulty": tables.outcomes_by(table, "difficulty"),
+                "crash_reasons": tables.crash_reasons(table),
                 "methods": tables.method_table(answers),
                 "methods_by_database": tables.methods_by_database(answers),
                 "comparisons": tables.comparison_table(answers),
@@ -51,6 +53,10 @@ def write_report_files() -> None:
                 plot_error_sizes(run["error_sizes"])
     for name, frames in collected.items():
         pd.concat(frames).round(4).to_csv(RESULTS_DIR / f"{name}.csv", index=False)
+
+    inspected = pd.read_csv(RESULTS_DIR / "inspection.csv")  # written by hand
+    tables.inspection_summary(inspected).to_csv(RESULTS_DIR / "inspection_summary.csv", index=False)
+    write_environment()
 
     main = curves.pop((MAIN_MODEL, MAIN_RELEASE))
     plot_error_curves({"3B model, five test databases": main}, "error_curves.png")

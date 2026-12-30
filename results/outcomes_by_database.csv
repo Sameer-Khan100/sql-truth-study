@@ -1,0 +1,12 @@
+model,release,db_id,questions,correct,crashed,silently wrong
+3b,2025,california_schools,30,4,19,7
+3b,2025,card_games,52,18,15,19
+3b,2025,codebase_community,49,20,15,14
+3b,2025,debit_card_specializing,30,14,6,10
+3b,2025,european_football_2,51,23,19,9
+3b,2025,financial,32,8,17,7
+3b,2025,formula_1,66,22,18,26
+3b,2025,student_club,48,32,10,6
+3b,2025,superhero,52,23,19,10
+3b,2025,thrombosis_prediction,50,12,28,10
+3b,2025,toxicology,40,13,9,18

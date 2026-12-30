@@ -1,0 +1,6 @@
+model,release,size,count,share
+3b,2025,within 10%,8,0.1951
+3b,2025,up to 2 times,6,0.1463
+3b,2025,up to 10 times,5,0.122
+3b,2025,more than 10 times,10,0.2439
+3b,2025,zero or other sign,12,0.2927

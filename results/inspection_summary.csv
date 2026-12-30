@@ -1,0 +1,5 @@
+verdict,count
+real error,18
+harmless difference,5
+reference and answer wrong,4
+"reference wrong, answer right",3

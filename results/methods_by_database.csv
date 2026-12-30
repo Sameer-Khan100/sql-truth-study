@@ -1,0 +1,6 @@
+model,release,database,answers,wrong,Model confidence,Agreement,Database checks,Combined
+3b,2025,california_schools,11,7,0.5714,0.5714,0.5714,0.5714
+3b,2025,codebase_community,34,14,0.7,0.6911,0.6554,0.8
+3b,2025,european_football_2,32,9,0.8889,0.6812,0.7585,0.9855
+3b,2025,financial,15,7,0.5357,0.5893,0.6875,0.625
+3b,2025,thrombosis_prediction,22,10,0.7667,0.7458,0.4833,0.725

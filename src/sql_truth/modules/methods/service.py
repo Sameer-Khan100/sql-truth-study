@@ -49,7 +49,7 @@ def load_answers(model: str, release: str) -> pd.DataFrame:
 
 
 def _fit_and_score(design: pd.DataFrame, table: pd.DataFrame, columns: list[str]) -> tuple:
-    model = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, random_state=SEED))
+    model = make_pipeline(StandardScaler(), LogisticRegression(alpha=1.0, random_state=SEED))
     model.fit(design[columns].astype(float), ~design["wrong"])
     return model.predict_proba(table[columns].astype(float))[:, 1], model[-1].coef_[0]
 
