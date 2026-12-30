@@ -174,8 +174,10 @@ def mention_missing(context: CheckContext) -> bool:
     in_sql = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", sql)}
     if any(float(number) not in in_sql for number in numbers):
         return True
+    # Word by word, because a full name is often stored as first name and last name.
     compact = re.sub(r"[\W_]+", "", sql)
-    return any(re.sub(r"[\W_]+", "", name.lower()) not in compact for name in names)
+    words = [w for name in names for w in re.findall(r"\w+", name.lower().replace("'s", ""))]
+    return any(word not in compact for word in words)
 
 
 def sum_over_text(context: CheckContext) -> bool:

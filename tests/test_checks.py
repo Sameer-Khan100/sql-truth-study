@@ -56,6 +56,12 @@ CASES = [
         "Which orders of Ann are above 1,500?",
         f"SELECT o.id {JOIN} WHERE c.name = 'Ann' AND o.amount > 1500",
     ),
+    (
+        "mention_missing",
+        False,
+        "What is Ann Smith's credit?",
+        "SELECT credit FROM customer WHERE name = 'Ann' AND city = 'Smith'",
+    ),
     ("sum_over_text", True, "", "SELECT SUM(price) FROM orders"),
     ("sum_over_text", True, "", "SELECT AVG(price * 2) FROM orders"),
     ("sum_over_text", False, "", "SELECT SUM(amount) FROM orders"),
