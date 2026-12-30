@@ -13,9 +13,13 @@ FIGURES_DIR = ROOT / "figures"
 
 SEED = 42
 
-# Data. The databases come from the authors' package, the questions from their Hugging Face page.
-PACKAGE_URL = "https://bird-bench.oss-cn-beijing.aliyuncs.com/minidev.zip"
-PACKAGE_MD5 = "7beb6dab11e65f0fde563e644a1ea319"
+# Data. The databases come from the authors' package of July 2025 (the Google Drive link in their
+# readme), the questions from their Hugging Face page.
+PACKAGE_URL = (
+    "https://drive.usercontent.google.com/download"
+    "?id=13VLWIwpw5E3d5DUkMvzw7hvHE67a4XkG&export=download&confirm=t"
+)
+PACKAGE_MD5 = "d229472fcd8115c6408f88eb29ff95c9"
 HUB_DATASET = "birdsql/bird_mini_dev"
 HUB_REVISION = "5b256b5a9c17478f06ed6912612e9a14d17065c8"
 QUESTION_FILES = {
@@ -45,6 +49,10 @@ MODELS = {
     ),
 }
 
+# Main run. The release was chosen by the rule in the report, not by any method result.
+MAIN_MODEL = "3b"
+MAIN_RELEASE = "2025"
+
 # Generation: one greedy query per question, plus sampled versions for the agreement method.
 SAMPLES = 5
 TEMPERATURE = 0.7
@@ -52,6 +60,7 @@ MAX_NEW_TOKENS = 400
 
 # Execution
 QUERY_TIMEOUT_S = 30.0  # the limit used by the BIRD evaluation
+REFERENCE_TIMEOUT_S = 280.0  # two reference queries are slow, and a cut-off one cannot judge
 CHECK_TIMEOUT_S = 10.0
 MAX_ROWS = 500_000
 WORKERS = 4

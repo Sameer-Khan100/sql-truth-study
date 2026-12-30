@@ -9,7 +9,8 @@ from sql_truth.modules.checks.context import CheckContext, Schema
 from sql_truth.modules.checks.rules import CHECKS, run_checks
 from sql_truth.modules.dataset.repository import Question, database_path, load_questions
 from sql_truth.modules.execution.judge import fingerprint, judge, single_number
-from sql_truth.modules.execution.runner import open_read_only, run_query
+from sql_truth.modules.execution.references import reference_results
+from sql_truth.modules.execution.runner import Result, open_read_only, run_query
 from sql_truth.modules.generation.service import generations_path
 
 PREVIEW_ROWS = 5
@@ -23,11 +24,10 @@ def _preview(rows: list[tuple]) -> list[str]:
     return [repr(row)[:300] for row in rows[:PREVIEW_ROWS]]
 
 
-def judge_question(job: tuple[Question, dict]) -> dict:
-    question, written = job
+def judge_question(job: tuple[Question, dict, Result]) -> dict:
+    question, written, reference = job
     connection = open_read_only(database_path(question.db_id))
     try:
-        reference = run_query(connection, question.reference_sql)
         greedy = run_query(connection, written["greedy_sql"])
         prints: dict[str, str | None] = {}
         for sql in set(written["sampled_sql"]):
@@ -67,8 +67,11 @@ def judge_question(job: tuple[Question, dict]) -> dict:
 
 def judge_all(model: str, release: str) -> list[dict]:
     written = {row["question_id"]: row for row in read_jsonl(generations_path(model, release))}
+    references = reference_results(release)
     jobs = [
-        (q, written[q.question_id]) for q in load_questions(release) if q.question_id in written
+        (q, written[q.question_id], references[q.question_id])
+        for q in load_questions(release)
+        if q.question_id in written
     ]
     with ProcessPoolExecutor(WORKERS) as pool:
         outcomes = list(pool.map(judge_question, jobs))
