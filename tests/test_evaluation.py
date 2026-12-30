@@ -32,7 +32,7 @@ def test_error_curve_is_flat_when_all_scores_are_equal() -> None:
 def test_comparison_separates_a_good_from_a_useless_method() -> None:
     rng = np.random.default_rng(1)
     wrong = rng.random(150) < 0.5
-    good, useless = -wrong + rng.normal(0, 0.3, 150), rng.normal(size=150)
+    good, useless = rng.normal(0, 0.3, 150) - wrong, rng.normal(size=150)
     assert compare(wrong, good, useless)["p_value"] < 0.01
     assert compare(wrong, good, good)["p_value"] == 1
 
