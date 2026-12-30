@@ -44,6 +44,7 @@ def plot_error_curves(curves: dict[str, pd.DataFrame], name: str) -> None:
     figure, axes = plt.subplots(
         1, len(curves), figsize=(5.6 * len(curves) + 1.6, 4.4), sharey=True, squeeze=False
     )
+    highest = max(curve[CONFIDENCE].iloc[-1] for curve in curves.values())
     for axis, (title, curve) in zip(axes[0], curves.items(), strict=True):
         shown = curve[curve["share_answered"] >= FIRST_SHOWN]
         overall = curve[CONFIDENCE].iloc[-1]
@@ -61,7 +62,7 @@ def plot_error_curves(curves: dict[str, pd.DataFrame], name: str) -> None:
         axis.set_title(title, loc="left", fontsize=11)
         axis.set_xlabel("Share of answers given, most trusted first (%)")
         axis.set_xlim(10, 100)
-        axis.set_ylim(0, 100)
+        axis.set_ylim(0, min(100, 130 * highest))
         axis.grid(axis="y", color=GRID, lw=1)
         axis.set_axisbelow(True)
     axes[0][0].set_ylabel("Wrong among the answers given (%)")
