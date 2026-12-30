@@ -1,0 +1,17 @@
+{
+  "design": [
+    "card_games",
+    "debit_card_specializing",
+    "formula_1",
+    "student_club",
+    "superhero",
+    "toxicology"
+  ],
+  "test": [
+    "california_schools",
+    "codebase_community",
+    "european_football_2",
+    "financial",
+    "thrombosis_prediction"
+  ]
+}
