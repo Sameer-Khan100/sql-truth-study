@@ -18,7 +18,7 @@ def schema() -> Schema:
                                     (3, 'Cem', 'Oslo', NULL);
         INSERT INTO orders VALUES (1, 1, 10, '9,50'), (2, 1, 20, '7,00'), (3, 2, 20, '1,00');
     """)
-    return Schema(connection)
+    return Schema(connection, "corner_shop")
 
 
 JOIN = "FROM customer c JOIN orders o ON o.customer_id = c.id"
@@ -29,6 +29,12 @@ CASES = [
     ("join_multiplies_rows", False, "", f"SELECT COUNT(*) {JOIN}"),
     ("join_multiplies_rows", False, "", f"SELECT COUNT(DISTINCT c.id) {JOIN}"),
     ("join_multiplies_rows", False, "", f"SELECT SUM(c.credit) {JOIN} WHERE c.name = 'Bob'"),
+    (
+        "join_multiplies_rows",
+        False,
+        "",
+        f"SELECT SUM(CASE WHEN c.city = 'Rome' THEN 1 ELSE 0 END) * 100 / COUNT(o.id) {JOIN}",
+    ),
     ("join_without_condition", True, "", "SELECT * FROM customer, orders"),
     ("join_without_condition", True, "", "SELECT * FROM customer c JOIN orders o ON o.id = 1"),
     ("join_without_condition", False, "", f"SELECT * {JOIN}"),
@@ -62,6 +68,12 @@ CASES = [
         "What is Ann Smith's credit?",
         "SELECT credit FROM customer WHERE name = 'Ann' AND city = 'Smith'",
     ),
+    (
+        "mention_missing",
+        False,
+        "How many clients of the Corner Shop bought TR_4_8 in September 2013?",
+        "SELECT COUNT(*) FROM orders WHERE price = 'TR_4_8' AND amount = 201309",
+    ),
     ("sum_over_text", True, "", "SELECT SUM(price) FROM orders"),
     ("sum_over_text", True, "", "SELECT AVG(price * 2) FROM orders"),
     ("sum_over_text", False, "", "SELECT SUM(amount) FROM orders"),
@@ -84,6 +96,12 @@ CASES = [
         False,
         "Which order has the lowest amount?",
         "SELECT id FROM orders ORDER BY amount LIMIT 1",
+    ),
+    (
+        "ranking_problem",
+        True,
+        "Which two customers spent the most?",
+        "SELECT customer_id, MAX(amount) AS top FROM orders GROUP BY 1 ORDER BY top DESC LIMIT 1",
     ),
     ("ranking_problem", False, "Which orders cost at least 10?", "SELECT id FROM orders"),
 ]

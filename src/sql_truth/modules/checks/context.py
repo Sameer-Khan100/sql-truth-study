@@ -24,6 +24,7 @@ class Schema:
     """Table and column names in lower case, each with its real spelling."""
 
     connection: sqlite3.Connection
+    name: str = ""
     tables: dict[str, str] = field(default_factory=dict)
     columns: dict[str, dict[str, str]] = field(default_factory=dict)
 

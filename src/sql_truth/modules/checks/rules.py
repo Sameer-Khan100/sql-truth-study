@@ -49,7 +49,12 @@ def join_multiplies_rows(context: CheckContext) -> bool:
         for call in _own(scope, *_SUMMING):
             if isinstance(call.this, exp.Distinct):
                 continue
-            owners = [context.owner(c, scope) for c in call.find_all(exp.Column)]
+            # Columns that are only compared, as in SUM(CASE WHEN city = 'Oslo' ...), are not summed.
+            owners = [
+                context.owner(column, scope)
+                for column in call.find_all(exp.Column)
+                if column.find_ancestor(exp.Predicate, exp.AggFunc) is call
+            ]
             if None in owners:
                 continue
             # COUNT(*) belongs to no table, so it is only suspicious if every table is repeated.
@@ -167,17 +172,50 @@ def question_mentions(question: str) -> tuple[list[str], list[str]]:
     return numbers, names
 
 
+_MONTHS = [
+    "january",
+    "february",
+    "march",
+    "april",
+    "may",
+    "june",
+    "july",
+    "august",
+    "september",
+    "october",
+    "november",
+    "december",
+]
+
+
+def _word_is_in(word: str, sql: str, digits: list[str]) -> bool:
+    if word in sql:
+        return True
+    if word in _MONTHS:  # September can be written as 09
+        return any(f"{_MONTHS.index(word) + 1:02d}" in number for number in digits)
+    return False
+
+
 def mention_missing(context: CheckContext) -> bool:
     """4. A number or name from the question appears nowhere in the query."""
     numbers, names = question_mentions(context.question)
     sql = context.sql.lower()
-    in_sql = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", sql)}
-    if any(float(number) not in in_sql for number in numbers):
-        return True
-    # Word by word, because a full name is often stored as first name and last name.
+    digits = re.findall(r"\d+(?:\.\d+)?", sql)
+    values = {float(number) for number in digits}
+    for number in numbers:
+        in_a_date = len(number) == 4 and any(number in longer for longer in digits)
+        if float(number) not in values and not in_a_date:
+            return True
+    # Word by word, because a full name is often stored as first name and last name. The name of
+    # the database itself says nothing about the query.
     compact = re.sub(r"[\W_]+", "", sql)
-    words = [w for name in names for w in re.findall(r"\w+", name.lower().replace("'s", ""))]
-    return any(word not in compact for word in words)
+    words = {w for name in names for w in _words(name.replace("'s", ""))}
+    words -= set(_words(context.schema.name))
+    return not all(_word_is_in(word, compact, digits) for word in words)
+
+
+def _words(text: str) -> list[str]:
+    return re.findall(r"[^\W_]+", text.lower())
 
 
 def sum_over_text(context: CheckContext) -> bool:
@@ -258,10 +296,11 @@ def _cuts_a_tie(context: CheckContext) -> bool:
             key = select.expressions[int(key.name) - 1].unalias()
         keys.append(key.copy())
     wider = select.copy()
-    wider.set("expressions", keys)
+    # The original columns stay, because ORDER BY may refer to them by name.
+    wider.set("expressions", [*wider.expressions, *keys])
     wider.set("offset", None)
     wider = wider.limit(last + 1)
-    rows = context.query(wider.sql(dialect="sqlite"))
+    rows = [row[-len(keys) :] for row in context.query(wider.sql(dialect="sqlite"))]
     return len(rows) > last > 0 and rows[last - 1] == rows[last]
 
 
@@ -269,8 +308,12 @@ def ranking_problem(context: CheckContext) -> bool:
     """8. A "highest" question without any ranking in the query, or a LIMIT that cuts a tie."""
     if not is_superlative(context.question):
         return False
+    # A column such as fastestLapTime already holds the "fastest" value.
+    named = any(
+        word in context.sql.lower() for word in _SUPERLATIVE.findall(context.question.lower())
+    )
     ranks = context.tree.find(exp.Order, exp.Max, exp.Min)
-    return ranks is None or _cuts_a_tie(context)
+    return (ranks is None and not named) or _cuts_a_tie(context)
 
 
 CHECKS: dict[str, Callable[[CheckContext], bool]] = {

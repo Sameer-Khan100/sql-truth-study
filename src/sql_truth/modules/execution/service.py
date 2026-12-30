@@ -39,7 +39,7 @@ def judge_question(job: tuple[Question, dict, Result]) -> dict:
         )
         flags = dict.fromkeys(CHECKS)
         if greedy.ran:
-            schema = Schema(connection)
+            schema = Schema(connection, question.db_id)
             # The checks get the question, the query and its result, and nothing of the reference.
             flags = run_checks(
                 CheckContext(question.text, written["greedy_sql"], greedy.rows, schema)
